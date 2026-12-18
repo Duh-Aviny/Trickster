@@ -1,0 +1,42 @@
+{
+  "name": "trickster",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Trickster — tela, som, voz e controle remoto entre amigos pela rede Radmin VPN.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @tf/desktop",
+    "servidor": "npm run start -w @tf/signaling",
+    "build": "npm run build -w @tf/protocol && npm run build -w @tf/signaling && npm run build -w @tf/desktop && npm run build -w @tf/lab",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verificar": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "instalador": "npm run build && npm run dist:win -w @tf/desktop",
+    "laboratorio": "npm run build && npm run dist:win -w @tf/lab"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "playwright-core": "^1.65.1",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  },
+  "author": "Aviny"
+}

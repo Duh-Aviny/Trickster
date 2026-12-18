@@ -1,0 +1,31 @@
+# Empacotamento do Laboratório (Etapa 2.5) — separado do Trickster.
+appId: com.trickster.lab
+productName: Trickster Laboratorio
+copyright: Copyright (c) Aviny
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - resources/**
+  - package.json
+  - '!**/*.map'
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+extraResources:
+  - from: ../../native/tf-audio/dist/tf-audio.exe
+    to: tf-audio.exe
+  - from: build/koffi/win32_x64/koffi.node
+    to: koffi/win32_x64/koffi.node
+electronLanguages:
+  - pt-BR
+  - en-US
+win:
+  target:
+    - target: dir
+      arch: [x64]
+  icon: build/icon.ico
+  signAndEditExecutable: false
+afterPack: ./build/afterPack.cjs

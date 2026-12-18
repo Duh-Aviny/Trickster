@@ -1,0 +1,24 @@
+{
+  "name": "@tf/signaling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ponto de encontro (servidor de sinalização) das salas do Trickster. Roda embutido no app ou sozinho.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.json --noEmit && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/cli.js --external:ws",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tf/protocol": "0.1.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
+  }
+}

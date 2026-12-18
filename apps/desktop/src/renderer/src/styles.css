@@ -1,0 +1,453 @@
+/*
+ * Tema Joker (baralho) — visual provisório aprovado na Etapa 3.
+ * Letra e cores do tema D (preto + dourado),
+ * com toque de vinho. Bordas decoradas desenhadas em src/theme/ornaments.ts.
+ */
+:root {
+  --bg0: #080709;
+  --panel: #120b0f;
+  --tile: #0d080b;
+  --gold: #d9a441;
+  --gold-hi: #ffe2a0;
+  --gold-lo: #8a6020;
+  --gold-text: #f6d58b;
+  --gold-dim: #b8954e;
+  --wine: #7a1f3a;
+  --red: #c23a52;
+  --text: #efe6d2;
+  --muted: #a59a83;
+  --speak: #ffb347;
+  --line: rgba(217, 164, 65, 0.3);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Inter, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg0)
+    radial-gradient(circle at 55% 35%, rgba(255, 140, 40, 0.07), transparent 65%);
+  overflow: hidden;
+  user-select: none;
+}
+
+input {
+  user-select: text;
+}
+
+button {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.warn {
+  color: #f0b27a;
+}
+
+/* ── Área central ──────────────────────────────────────────────────────────── */
+.main-area {
+  position: relative;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.page {
+  padding: 34px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 820px;
+}
+.page-body {
+  padding: 28px 30px 26px;
+}
+.page h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--gold-text);
+  text-shadow: 0 2px 0 #000;
+  margin-bottom: 8px;
+}
+.page h2 {
+  font-family: Cinzel, serif;
+  font-size: 15px;
+  color: var(--gold-text);
+  margin: 26px 0 8px;
+}
+.lead {
+  font-size: 16px;
+  color: var(--text);
+}
+.steps {
+  line-height: 1.7;
+  padding-left: 20px;
+}
+
+/* ── Moldura decorada ──────────────────────────────────────────────────────── */
+.frame {
+  position: relative;
+  background: var(--tile);
+}
+.frame-border {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.frame-title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  max-width: calc(100% - 50px);
+}
+.frame > :not(.frame-border):not(.frame-title):not(.card-index) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Plaquinha ─────────────────────────────────────────────────────────────── */
+.plaque {
+  --h: 28px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  height: var(--h);
+  padding: 1px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo));
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 50%,
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 50%
+  );
+}
+.plaque > span {
+  display: block;
+  height: calc(var(--h) - 2px);
+  line-height: calc(var(--h) - 2px);
+  padding: 0 22px;
+  background: linear-gradient(180deg, #1b160f, #0c0a08);
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 50%,
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 50%
+  );
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--gold-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plaque.small {
+  --h: 24px;
+}
+.plaque.small > span {
+  font-size: 11px;
+  padding: 0 18px;
+  color: var(--gold-dim);
+}
+
+/* ── Linhas de botões ─────────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+.row.end {
+  justify-content: flex-end;
+}
+
+/* ── Campos ────────────────────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+.field span {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--gold-dim);
+}
+input {
+  font: inherit;
+  color: var(--text);
+  background: #070506;
+  border: 0;
+  padding: 9px 11px;
+  box-shadow:
+    inset 0 0 0 1px var(--gold-lo),
+    inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  outline: none;
+}
+input:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--gold),
+    0 0 0 2px rgba(217, 164, 65, 0.2);
+}
+
+.info-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 18px;
+  margin: 12px 0 0;
+}
+.info-list dt {
+  color: var(--gold-dim);
+}
+.info-list dd {
+  margin: 0;
+  user-select: text;
+}
+
+.knocks {
+  position: absolute;
+  right: 36px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  z-index: 20;
+}
+.knock {
+  width: 340px;
+  padding: 30px 24px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.knock p {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+.knock b {
+  color: var(--text);
+}
+.knock .row {
+  margin: 10px 0 8px;
+}
+
+.knocking .page-body button {
+  margin-top: 6px;
+}
+
+/* ── Janelas (nome, IP) ────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 3, 4, 0.78);
+}
+.dialog {
+  width: min(460px, calc(100vw - 80px));
+}
+.dialog-body {
+  padding: 34px 30px 30px;
+}
+.dialog h2 {
+  font-family: Cinzel, serif;
+  font-size: 17px;
+  color: var(--gold-text);
+  margin-bottom: 6px;
+}
+
+/* ── Aviso no meio da tela ───────────────────────────────────────────────── */
+.notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: rgba(4, 3, 4, 0.6);
+  animation: fade-in 0.18s ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.notice {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 90;
+  width: min(460px, calc(100vw - 80px));
+  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.75));
+  animation: notice-in 0.18s ease-out;
+}
+.notice-body {
+  padding: 30px 28px 30px;
+  text-align: center;
+}
+.notice-body p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.notice.error .frame {
+  background: #140709;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ── Tela de erro ──────────────────────────────────────────────────────────── */
+.error-screen {
+  padding: 40px;
+}
+.error-screen h2 {
+  font-family: Cinzel, serif;
+  color: var(--gold-text);
+}
+
+/* Tela cheia sem balão fixo e sem mouse parado em cima do vídeo (D-106). */
+.stream-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(8, 7, 9, 0.85);
+  color: var(--gold-text);
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.stream-hint.show {
+  opacity: 1;
+}
+.stream-video.idle,
+.stream-video.idle video {
+  cursor: none;
+}
+.room-audio {
+  display: none;
+}
+.sound-settings h3 {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  color: var(--gold-text);
+}
+.meter {
+  position: relative;
+  height: 22px;
+  margin: 6px 0 4px;
+  background: #0a0708;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.meter-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, var(--gold-lo), var(--gold-dim));
+  transition: width 0.06s linear;
+}
+.meter-fill.on {
+  background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+}
+.meter-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--gold-hi);
+  box-shadow: 0 0 6px var(--gold);
+  pointer-events: none;
+}
+.meter input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.speak-tag {
+  color: var(--gold-hi);
+}
+
+/* ── Etapa 5-Sala-Aberta ───────────────────────────────────────────────────── */
+.join-toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.join-toast {
+  padding: 7px 14px;
+  background: linear-gradient(180deg, #1b1414, #0d0a0b);
+  color: var(--gold-text);
+  font-size: 13px;
+  box-shadow:
+    inset 0 0 0 1px var(--gold-dim),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: join-in 0.25s ease-out;
+}
+@keyframes join-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ── Etapa 5-Avisos ────────────────────────────────────────────────────────── */
+.warn-text {
+  color: #f0a640;
+}

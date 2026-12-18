@@ -1,0 +1,13 @@
+node_modules
+dist
+out
+release
+releases
+package-lock.json
+*.ico
+*.png
+*.svg
+docs/MEMORIA_TECNICA.md
+.chave-atualizacao
+.local
+**/build/koffi/

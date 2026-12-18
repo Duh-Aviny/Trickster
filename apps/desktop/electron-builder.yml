@@ -1,0 +1,42 @@
+# Empacotamento do Trickster para Windows (D-051).
+appId: com.trickster.app
+productName: Trickster
+copyright: Copyright (c) Aviny
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - resources/**
+  - package.json
+  - '!**/*.map'
+asar: true
+# O app não leva node_modules: todo o código já vem empacotado pelo electron-vite.
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+# Componente nativo de som por programa (Etapa 5).
+extraResources:
+  - from: ../../LICENSE
+    to: LICENCA-Trickster.txt
+  - from: ../../THIRD_PARTY_NOTICES.txt
+    to: THIRD_PARTY_NOTICES.txt
+  - from: ../../native/tf-audio/dist/tf-audio.exe
+    to: tf-audio.exe
+  # 0.5.5: binário nativo do koffi (janelas do Windows; depois mouse/teclado na Etapa 6).
+  - from: build/koffi/win32_x64/koffi.node
+    to: koffi/win32_x64/koffi.node
+electronLanguages:
+  - pt-BR
+  - en-US
+win:
+  # O electron-builder monta só a pasta do app (dir); o instalador é gerado por
+  # build/make-installer.mjs com build/installer.nsi (funciona no Linux sem Wine).
+  target:
+    - target: dir
+      arch: [x64]
+  icon: build/icon.ico
+  # Sem assinatura (D-054). A edição do .exe (ícone/versão) é feita no hook afterPack,
+  # porque a ferramenta padrão (rcedit) exige Wine no Linux.
+  signAndEditExecutable: false
+afterPack: ./build/afterPack.cjs
