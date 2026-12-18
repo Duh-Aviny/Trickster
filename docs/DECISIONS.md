@@ -6,3 +6,7 @@
 - O fluxo de integração testa e gera o instalador com acesso de leitura ao repositório. A aprovação, assinatura local e publicação da versão são etapas separadas.
 - O controle remoto exibe a imagem sem ampliação para manter as coordenadas corretas. O chat limita o histórico da interface a mil mensagens, como o servidor.
 - O Laboratório fica disponível como código de diagnóstico. Ele não acompanha a instalação normal.
+
+## Página pública
+
+- O GitHub Pages publica somente a pasta do site. O botão consulta a release estável mais recente e usa o instalador correspondente. Se a consulta falhar, ele leva à página da versão estável.

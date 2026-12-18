@@ -12,3 +12,7 @@ Há salas para até cinco pessoas, voz, transmissão de tela ou janela, som por 
 - A versão 0.7.0 precisa de validação entre computadores físicos, migração em Windows, atualização de ponta a ponta com uma release assinada e testes de desempenho. A montagem do pacote não comprova o funcionamento do programa instalado.
 
 Consulte [Releases](https://github.com/Duh-Aviny/Trickster/releases) para verificar a disponibilidade de instaladores aprovados.
+
+## Página de download
+
+A página do Trickster fica no GitHub Pages. O código e a documentação continuam acessíveis pelo repositório.

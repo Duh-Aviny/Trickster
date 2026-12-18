@@ -2,7 +2,7 @@
 
 Aplicativo experimental para **Windows 64 bits**. Até cinco pessoas na mesma rede privada do Radmin VPN podem conversar por voz, compartilhar telas e áudio de programas, trocar mensagens e pedir controle do mouse e do teclado.
 
-**Versão do código · 0.7.0**
+**[Abrir a página do Trickster e baixar para Windows](https://duh-aviny.github.io/Trickster/)**
 
 **Autor · Aviny**
 
@@ -14,8 +14,8 @@ Use uma rede privada só com pessoas de confiança. Quem está na rede pode ver 
 
 ## Instalação
 
-1. Confira [Releases do Trickster](https://github.com/Duh-Aviny/Trickster/releases). Se a lista estiver vazia, ainda não há instalador público. O botão **Code → Download ZIP** baixa o código-fonte.
-2. Quando houver uma versão aprovada, baixe `Trickster-Instalador-<versão>.exe` e confira a origem e o hash publicados. O instalador pode aparecer como de editor desconhecido no Windows. Não desative as proteções do sistema.
+1. Abra a [página oficial do Trickster](https://duh-aviny.github.io/Trickster/) e clique em **Baixar para Windows**. Todas as versões ficam em [Releases](https://github.com/Duh-Aviny/Trickster/releases).
+2. Abra o instalador baixado. Você pode conferir o hash na página da versão. O instalador pode aparecer como de editor desconhecido no Windows. Não desative as proteções do sistema.
 3. Feche o aplicativo anterior antes de instalar. Quem usava o Twisted Fate 0.6.0 precisa fazer essa primeira instalação manualmente. O instalador tenta copiar preferências do perfil principal e avatares sem apagar os dados antigos. Mantenha o original até conferir seus ajustes.
 4. Abra o Radmin VPN e entre na mesma rede privada dos amigos. Abra o Trickster, escolha um nome e clique em **Criar sala**. Os demais participantes escolhem a sala na lista. Usem a mesma versão.
 

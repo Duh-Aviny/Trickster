@@ -17,3 +17,5 @@ Versão 0.7.0. A interface é em português do Brasil. O monorepositório usa np
 A sala usa a rede privada para descoberta e comunicação. O GitHub só participa das atualizações. O perfil principal fica em `%APPDATA%\Trickster`. O identificador interno de origem local foi preservado para compatibilidade. As permissões de teste de rede, de entrada e de armazenamento temporário só são consideradas em desenvolvimento.
 
 Leia [estado atual](PROJECT_STATUS.md), [decisões](DECISIONS.md), [segurança](SECURITY.md) e [compilação](BUILD.md) antes de mudar o aplicativo. As referências históricas a etapas e decisões no código são anteriores à publicação. Não envie dados de máquinas reais, relatórios pessoais ou chaves ao Git.
+
+A pasta site contém a página pública. O GitHub Actions publica apenas essa pasta pelo fluxo Página do Trickster. O botão consulta a API pública de Releases.

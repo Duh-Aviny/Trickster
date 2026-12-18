@@ -17,6 +17,7 @@ export default tseslint.config(
     ],
   },
   js.configs.recommended,
+  { files: ['site/**/*.js'], languageOptions: { globals: globals.browser } },
   ...tseslint.configs.strict,
   {
     files: ['**/*.{ts,tsx}'],

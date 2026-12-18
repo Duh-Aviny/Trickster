@@ -7,3 +7,7 @@
 - Testes usam pastas temporárias para perfis e downloads. O teste de abertura do Electron conferiu o perfil isolado, a tela inicial, a versão, o botão de verificação e a criação de uma sala local no Windows.
 - Na execução local, 436 testes passaram em 28 arquivos. A suíte inclui cenários de assinatura inválida, download incorreto, redirecionamento recusado, versão antiga, limite do chat e zoom durante controle.
 - O teste físico de dois computadores, a migração real de perfil e a instalação por uma release pública não fazem parte dessa contagem.
+
+## Página pública
+
+- Criado um site separado para apresentar o aplicativo, destacar o download para Windows e explicar os cuidados no uso.
